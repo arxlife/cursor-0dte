@@ -1,0 +1,56 @@
+symbol: SPY
+
+# Engine timing
+poll_interval_seconds: 5
+bar_timeframe: 1Min
+bar_lookback_minutes: 390
+
+# Trading session (US/Eastern, 24h)
+session_start: "09:35"
+session_end: "15:45"
+no_new_entries_after: "15:30"
+force_flat_at: "15:50"
+
+# Options selection
+expiration: 0dte
+strike_offset: 0
+min_option_bid: 0.15
+max_option_ask: 8.0
+min_open_interest: 50
+
+# Position sizing
+contracts_per_trade: 2
+max_open_positions: 4
+max_daily_trades: 80
+max_contracts_per_day: 120
+
+# Risk management (percent of option premium)
+take_profit_pct: 25
+stop_loss_pct: 20
+trailing_stop_pct: 12
+max_hold_minutes: 12
+daily_loss_limit_pct: 3.0
+cooldown_after_loss_seconds: 30
+
+# Signal thresholds
+min_composite_score: 0.45
+strategy_weights:
+  vwap_bounce: 1.2
+  ema_momentum: 1.0
+  bollinger_reversion: 1.1
+  breakout: 1.3
+  rsi_extreme: 0.9
+
+# Indicators
+ema_fast: 9
+ema_slow: 21
+bb_period: 20
+bb_std: 2.0
+rsi_period: 14
+rsi_oversold: 30
+rsi_overbought: 70
+volume_surge_multiplier: 1.8
+
+# Modes
+dry_run: false
+log_signals: true

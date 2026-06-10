@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0DTE SPY Command</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="grid-bg"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">0D</span>
+      <div>
+        <h1>0DTE SPY Command</h1>
+        <p class="subtitle">Live scalping terminal</p>
+      </div>
+    </div>
+    <div class="status-pill" id="engineStatus">CONNECTING</div>
+    <div class="top-metrics">
+      <div class="metric">
+        <span class="label">Equity</span>
+        <span class="value" id="equity">—</span>
+      </div>
+      <div class="metric">
+        <span class="label">Daily P&amp;L</span>
+        <span class="value pnl" id="dailyPnl">—</span>
+      </div>
+      <div class="metric">
+        <span class="label">Unrealized</span>
+        <span class="value pnl" id="unrealizedPnl">—</span>
+      </div>
+      <div class="metric">
+        <span class="label">Win Rate</span>
+        <span class="value" id="winRate">—</span>
+      </div>
+      <div class="metric">
+        <span class="label">Trades</span>
+        <span class="value" id="tradeCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel hero">
+      <div class="hero-left">
+        <div class="spy-price">
+          <span class="label">SPY</span>
+          <span class="price" id="spyPrice">—</span>
+        </div>
+        <div class="signal-block">
+          <div class="signal-header">
+            <span>Composite Signal</span>
+            <span id="signalDir" class="tag flat">FLAT</span>
+          </div>
+          <div class="score-bar">
+            <div class="score-fill" id="scoreFill"></div>
+          </div>
+          <div class="score-meta">
+            <span id="signalScore">0.00</span>
+            <span id="signalReason" class="dim">Awaiting data…</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-indicators">
+        <div class="ind"><span>VWAP</span><strong id="vwap">—</strong></div>
+        <div class="ind"><span>RSI</span><strong id="rsi">—</strong></div>
+        <div class="ind"><span>EMA 9</span><strong id="emaFast">—</strong></div>
+        <div class="ind"><span>EMA 21</span><strong id="emaSlow">—</strong></div>
+        <div class="ind"><span>BB Low</span><strong id="bbLow">—</strong></div>
+        <div class="ind"><span>BB High</span><strong id="bbHigh">—</strong></div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="panel-head">
+        <h2>P&amp;L Curve</h2>
+        <span class="dim" id="chartLegend">Realized + Unrealized</span>
+      </div>
+      <canvas id="pnlChart" height="180"></canvas>
+    </section>
+
+    <section class="panel strategies-panel">
+      <div class="panel-head"><h2>Strategy Signals</h2></div>
+      <div class="strategy-grid" id="strategyGrid"></div>
+    </section>
+
+    <section class="panel positions-panel">
+      <div class="panel-head">
+        <h2>Open Positions</h2>
+        <span class="dim" id="openCount">0 open</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Qty</th>
+              <th>Entry</th>
+              <th>Mark</th>
+              <th>P&amp;L</th>
+              <th>%</th>
+              <th>Hold</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody id="positionsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel trades-panel">
+      <div class="panel-head"><h2>Trade Log</h2></div>
+      <div class="table-wrap trade-log">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Event</th>
+              <th>Symbol</th>
+              <th>Side</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>P&amp;L</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody id="tradesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel feed-panel">
+      <div class="panel-head"><h2>Activity Feed</h2></div>
+      <ul class="feed" id="activityFeed"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
